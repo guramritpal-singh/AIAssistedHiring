@@ -2,7 +2,7 @@
 
 import Header from '@/components/Header'
 import { useState } from 'react'
-import { Video, Clock, CheckCircle, Bot, Play, Eye, AlertCircle, Calendar } from 'lucide-react'
+import { Video, Clock, CheckCircle, Bot, Play, Eye, AlertCircle, Calendar, HelpCircle, ChevronDown } from 'lucide-react'
 
 interface Interview {
   id: number
@@ -20,75 +20,106 @@ interface Interview {
 
 const interviews: Interview[] = [
   {
-    id: 1,
-    candidate: 'Sarah Chen',
-    role: 'Senior React Developer',
-    date: 'Today',
-    time: '9:00 AM',
-    duration: '28 min',
-    type: 'AI-led',
-    status: 'Completed',
+    id: 1, candidate: 'Sarah Chen', role: 'Senior React Developer',
+    date: 'Today', time: '9:00 AM', duration: '28 min', type: 'AI-led', status: 'Completed',
     score: 91,
     highlights: ['Strong system design knowledge', 'Clear communication', 'Excellent TypeScript depth'],
     concerns: ['Limited backend experience'],
   },
   {
-    id: 2,
-    candidate: 'James Park',
-    role: 'Senior React Developer',
-    date: 'Today',
-    time: '11:30 AM',
-    duration: '31 min',
-    type: 'AI-led',
-    status: 'Completed',
+    id: 2, candidate: 'James Park', role: 'Senior React Developer',
+    date: 'Today', time: '11:30 AM', duration: '31 min', type: 'AI-led', status: 'Completed',
     score: 85,
     highlights: ['Open source contributor', 'Fast problem solver', 'Strong Go/backend combo'],
     concerns: ['Prefers remote only', 'Notice period 6 weeks'],
   },
   {
-    id: 3,
-    candidate: 'Priya Nair',
-    role: 'Product Manager',
-    date: 'Today',
-    time: '2:00 PM',
-    duration: '—',
-    type: 'AI-led',
-    status: 'In Progress',
+    id: 3, candidate: 'Priya Nair', role: 'Product Manager',
+    date: 'Today', time: '2:00 PM', duration: '—', type: 'AI-led', status: 'In Progress',
   },
   {
-    id: 4,
-    candidate: 'Marcus Johnson',
-    role: 'UX Designer',
-    date: 'Tomorrow',
-    time: '10:00 AM',
-    duration: '—',
-    type: 'AI-led',
-    status: 'Scheduled',
+    id: 4, candidate: 'Marcus Johnson', role: 'UX Designer',
+    date: 'Tomorrow', time: '10:00 AM', duration: '—', type: 'AI-led', status: 'Scheduled',
   },
   {
-    id: 5,
-    candidate: 'David Kim',
-    role: 'Product Manager',
-    date: 'Tomorrow',
-    time: '3:00 PM',
-    duration: '—',
-    type: 'AI-led',
-    status: 'Scheduled',
+    id: 5, candidate: 'David Kim', role: 'Product Manager',
+    date: 'Tomorrow', time: '3:00 PM', duration: '—', type: 'AI-led', status: 'Scheduled',
   },
   {
-    id: 6,
-    candidate: 'Tom Richards',
-    role: 'Senior React Developer',
-    date: 'Jul 6',
-    time: '1:00 PM',
-    duration: '25 min',
-    type: 'AI-led',
-    status: 'Pending Review',
+    id: 6, candidate: 'Tom Richards', role: 'Senior React Developer',
+    date: 'Jul 6', time: '1:00 PM', duration: '25 min', type: 'AI-led', status: 'Pending Review',
     score: 72,
     highlights: ['Good React fundamentals', 'Eager to learn'],
     concerns: ['CSS-only frontend focus', 'No TypeScript production exp'],
   },
 ]
+
+// LinkedIn HA Feature: AI-generated interview question bank per role
+const questionBank: Record<string, { category: string; questions: string[] }[]> = {
+  'Senior React Developer': [
+    {
+      category: 'Technical Depth',
+      questions: [
+        'Describe how React reconciliation works under the hood — what are its limitations?',
+        'How would you architect a large-scale React app to avoid prop-drilling without overusing context?',
+        'Walk me through your approach to code-splitting and lazy loading in a production app.',
+      ],
+    },
+    {
+      category: 'Problem Solving',
+      questions: [
+        'You have a component re-rendering 60x per second. How do you diagnose and fix it?',
+        'How do you handle optimistic updates and rollback in a React + REST API setup?',
+      ],
+    },
+    {
+      category: 'Culture & Collaboration',
+      questions: [
+        'Tell me about a time you disagreed with a design decision — how did you handle it?',
+        'How do you approach mentoring junior developers on your team?',
+      ],
+    },
+  ],
+  'Product Manager': [
+    {
+      category: 'Strategy',
+      questions: [
+        'How do you decide what NOT to build? Walk me through a recent example.',
+        'Describe your framework for prioritizing a backlog when engineering capacity is constrained.',
+      ],
+    },
+    {
+      category: 'Execution',
+      questions: [
+        'Tell me about a product launch that didn\'t go as planned. What happened and what did you learn?',
+        'How do you define and measure product success for a B2B SaaS feature?',
+      ],
+    },
+    {
+      category: 'Culture & Collaboration',
+      questions: [
+        'How do you build alignment between engineering, design, and sales on a new feature?',
+        'Tell me about a time you had to say no to a stakeholder request.',
+      ],
+    },
+  ],
+  'UX Designer': [
+    {
+      category: 'Craft',
+      questions: [
+        'Walk me through your end-to-end design process for a feature from discovery to delivery.',
+        'How do you balance aesthetic quality with speed when under a tight deadline?',
+      ],
+    },
+    {
+      category: 'Research',
+      questions: [
+        'Describe a time user research changed your design direction significantly.',
+        'How do you conduct usability tests when you have limited access to real users?',
+      ],
+    },
+  ],
+}
 
 const statusConfig = {
   'Completed': { color: 'bg-emerald-100 text-emerald-700', icon: CheckCircle },
@@ -104,13 +135,8 @@ function ScoreGauge({ score }: { score: number }) {
     <div className="relative w-16 h-16">
       <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
         <circle cx="18" cy="18" r="15.9" fill="none" stroke="#f1f5f9" strokeWidth="3" />
-        <circle
-          cx="18" cy="18" r="15.9" fill="none"
-          stroke={color}
-          strokeWidth="3"
-          strokeDasharray={`${score} ${offset}`}
-          strokeLinecap="round"
-        />
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke={color} strokeWidth="3"
+          strokeDasharray={`${score} ${offset}`} strokeLinecap="round" />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="text-sm font-bold text-slate-800">{score}</span>
@@ -121,6 +147,9 @@ function ScoreGauge({ score }: { score: number }) {
 
 export default function InterviewsPage() {
   const [selected, setSelected] = useState<Interview | null>(null)
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null)
+
+  const roleQuestions = selected ? (questionBank[selected.role] ?? questionBank['Senior React Developer']) : []
 
   return (
     <>
@@ -148,8 +177,7 @@ export default function InterviewsPage() {
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="font-semibold text-slate-800">Interview Queue</h2>
             <div className="flex items-center gap-1.5 text-xs text-blue-600">
-              <Bot size={13} />
-              AI-led interviews run automatically 24/7
+              <Bot size={13} /> AI-led interviews run automatically 24/7
             </div>
           </div>
           {interviews.map(iv => {
@@ -161,50 +189,32 @@ export default function InterviewsPage() {
                 onClick={() => iv.score !== undefined ? setSelected(iv) : null}
                 className={`flex items-center gap-4 px-5 py-4 border-b border-slate-50 last:border-0 transition-colors ${iv.score !== undefined ? 'hover:bg-slate-50 cursor-pointer' : ''}`}
               >
-                {/* Avatar */}
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-violet-500 flex items-center justify-center text-white text-xs font-bold shrink-0">
                   {iv.candidate.split(' ').map(n => n[0]).join('')}
                 </div>
-
-                {/* Info */}
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-slate-800 text-sm">{iv.candidate}</p>
                   <p className="text-xs text-slate-500">{iv.role}</p>
                 </div>
-
-                {/* Date/Time */}
                 <div className="text-center hidden md:block">
                   <p className="text-xs font-medium text-slate-700">{iv.date}</p>
                   <p className="text-xs text-slate-400">{iv.time}</p>
                 </div>
-
-                {/* Duration */}
                 <div className="flex items-center gap-1 text-xs text-slate-500 w-20 justify-center">
-                  <Clock size={12} />
-                  {iv.duration}
+                  <Clock size={12} />{iv.duration}
                 </div>
-
-                {/* Type */}
                 <div className="flex items-center gap-1 text-xs text-blue-600 w-16">
-                  <Bot size={12} />
-                  {iv.type}
+                  <Bot size={12} />{iv.type}
                 </div>
-
-                {/* Status */}
                 <span className={`badge ${Cfg.color} flex items-center gap-1`}>
-                  <StatusIcon size={11} />
-                  {iv.status}
+                  <StatusIcon size={11} />{iv.status}
                 </span>
-
-                {/* Score or action */}
                 {iv.score !== undefined ? (
                   <div className="flex items-center gap-2">
                     <ScoreGauge score={iv.score} />
                     <Eye size={15} className="text-slate-400" />
                   </div>
-                ) : (
-                  <div className="w-16" />
-                )}
+                ) : <div className="w-16" />}
               </div>
             )
           })}
@@ -214,7 +224,7 @@ export default function InterviewsPage() {
       {/* Interview Detail Panel */}
       {selected && (
         <div className="fixed inset-0 bg-black/30 z-50 flex justify-end" onClick={() => setSelected(null)}>
-          <div className="w-[440px] bg-white h-full shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="w-[460px] bg-white h-full shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>
             <div className="p-5 border-b border-slate-100 flex items-start justify-between">
               <div>
                 <h3 className="font-semibold text-slate-900">{selected.candidate}</h3>
@@ -238,14 +248,11 @@ export default function InterviewsPage() {
               {selected.highlights && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Strengths</h4>
-                  <div className="space-y-1.5">
-                    {selected.highlights.map((h, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
-                        <CheckCircle size={14} className="text-emerald-500 shrink-0" />
-                        {h}
-                      </div>
-                    ))}
-                  </div>
+                  {selected.highlights.map((h, i) => (
+                    <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
+                      <CheckCircle size={14} className="text-emerald-500 shrink-0" />{h}
+                    </div>
+                  ))}
                 </div>
               )}
 
@@ -253,14 +260,11 @@ export default function InterviewsPage() {
               {selected.concerns && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Concerns</h4>
-                  <div className="space-y-1.5">
-                    {selected.concerns.map((c, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
-                        <AlertCircle size={14} className="text-amber-500 shrink-0" />
-                        {c}
-                      </div>
-                    ))}
-                  </div>
+                  {selected.concerns.map((c, i) => (
+                    <div key={i} className="flex items-center gap-2 text-sm text-slate-700">
+                      <AlertCircle size={14} className="text-amber-500 shrink-0" />{c}
+                    </div>
+                  ))}
                 </div>
               )}
 
@@ -271,7 +275,42 @@ export default function InterviewsPage() {
                   <span className="text-xs font-semibold text-blue-700">AI Summary</span>
                 </div>
                 <p className="text-sm text-slate-700">
-                  This candidate demonstrated solid technical foundations and clear communication throughout the AI-led screening. Their responses showed depth in core competencies with minor gaps noted. Recommended for human review and final interview scheduling.
+                  This candidate demonstrated solid technical foundations and clear communication. Their responses showed
+                  depth in core competencies with minor gaps noted. Recommended for human review and final interview scheduling.
+                </p>
+              </div>
+
+              {/* LinkedIn HA Feature: AI Interview Question Bank */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <HelpCircle size={11} /> AI Question Bank — {selected.role}
+                </h4>
+                <p className="text-xs text-slate-400">Use these for your follow-up human interview</p>
+                <div className="space-y-2">
+                  {roleQuestions.map(cat => (
+                    <div key={cat.category} className="border border-slate-100 rounded-xl overflow-hidden">
+                      <button
+                        onClick={() => setExpandedCategory(expandedCategory === cat.category ? null : cat.category)}
+                        className="w-full flex items-center justify-between px-3 py-2.5 bg-slate-50 hover:bg-slate-100 transition-colors"
+                      >
+                        <span className="text-xs font-semibold text-slate-700">{cat.category}</span>
+                        <ChevronDown size={13} className={`text-slate-400 transition-transform ${expandedCategory === cat.category ? 'rotate-180' : ''}`} />
+                      </button>
+                      {expandedCategory === cat.category && (
+                        <div className="px-3 py-2 space-y-2 bg-white">
+                          {cat.questions.map((q, i) => (
+                            <div key={i} className="flex gap-2 text-xs text-slate-700 py-1 border-b border-slate-50 last:border-0">
+                              <span className="font-semibold text-blue-400 shrink-0">{i + 1}.</span>
+                              <span>{q}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-slate-400 flex items-center gap-1">
+                  <Bot size={10} /> AI-generated from job requirements & candidate profile
                 </p>
               </div>
 
