@@ -26,7 +26,7 @@ export default function Header({ title }: { title: string }) {
           <div className="w-7 h-7 rounded-full bg-gradient-to-br from-blue-400 to-violet-500 flex items-center justify-center text-white text-xs font-bold">
             G
           </div>
-          <span className="text-sm font-medium text-slate-700">Gurpreet</span>
+          <span className="text-sm font-medium text-slate-700">John</span>
           <ChevronDown size={14} className="text-slate-400" />
         </button>
       </div>
