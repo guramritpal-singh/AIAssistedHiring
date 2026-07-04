@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Geist } from 'next/font/google'
 import './globals.css'
 import Sidebar from '@/components/Sidebar'
+import AIAssistantWidget from '@/components/AIAssistantWidget'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="flex-1 flex flex-col min-h-screen overflow-auto">
           {children}
         </div>
+        <AIAssistantWidget />
       </body>
     </html>
   )
