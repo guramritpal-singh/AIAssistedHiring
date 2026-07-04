@@ -157,7 +157,7 @@ const aiQueryChips = [
   'Top match score, Chicago',
 ]
 
-export default function CandidatesPage() {
+export default function PipelinePage() {
   const [selected, setSelected] = useState<Candidate | null>(null)
   const [aiQuery, setAiQuery] = useState('')
   const [aiAnswer, setAiAnswer] = useState('')
@@ -181,7 +181,7 @@ export default function CandidatesPage() {
 
   return (
     <>
-      <Header title="Candidates" />
+      <Header title="Pipeline" />
       <main className="flex-1 p-6 space-y-4">
 
         {/* LinkedIn HA Feature: Ask AI natural-language filter bar */}
@@ -304,7 +304,7 @@ export default function CandidatesPage() {
         </div>
       </main>
 
-      {/* Candidate Detail Panel */}
+      {/* Pipeline Candidate Detail Panel */}
       {selected && (
         <div className="fixed inset-0 bg-black/30 z-50 flex justify-end" onClick={() => setSelected(null)}>
           <div className="w-[420px] bg-white h-full shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>

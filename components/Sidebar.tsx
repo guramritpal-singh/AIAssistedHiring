@@ -18,7 +18,7 @@ import clsx from 'clsx'
 const nav = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/jobs', label: 'Jobs', icon: Briefcase, badge: '5' },
-  { href: '/candidates', label: 'Candidates', icon: Users, badge: '48' },
+  { href: '/pipeline', label: 'Pipeline', icon: Users, badge: '48' },
   { href: '/interviews', label: 'Interviews', icon: Video, badge: '12' },
   { href: '/shortlist', label: 'Shortlist', icon: Star },
   { href: '/outreach', label: 'Outreach', icon: Send },

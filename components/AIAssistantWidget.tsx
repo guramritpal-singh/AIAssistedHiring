@@ -15,8 +15,8 @@ const INITIAL_MESSAGE: Message = {
 
 const CANNED_REPLIES: { keywords: string[]; reply: string }[] = [
   {
-    keywords: ['candidate', 'candidates'],
-    reply: 'You currently have 48 candidates in the pipeline. Want me to pull up the top matches on the Candidates page?',
+    keywords: ['candidate', 'candidates', 'pipeline'],
+    reply: 'You currently have 48 candidates in the pipeline. Want me to pull up the top matches on the Pipeline page?',
   },
   {
     keywords: ['job', 'jobs', 'role', 'position'],
